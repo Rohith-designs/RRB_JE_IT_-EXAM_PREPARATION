@@ -60,6 +60,8 @@ export type Database = {
           exam_target: string | null
           full_name: string | null
           id: string
+          last_login_date: string | null
+          login_streak: number
           target_date: string | null
           updated_at: string
         }
@@ -69,6 +71,8 @@ export type Database = {
           exam_target?: string | null
           full_name?: string | null
           id: string
+          last_login_date?: string | null
+          login_streak?: number
           target_date?: string | null
           updated_at?: string
         }
@@ -78,6 +82,8 @@ export type Database = {
           exam_target?: string | null
           full_name?: string | null
           id?: string
+          last_login_date?: string | null
+          login_streak?: number
           target_date?: string | null
           updated_at?: string
         }
@@ -250,6 +256,24 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      user_progress: {
+        Row: {
+          total_study_time: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          total_study_time?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          total_study_time?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       tasks: {
         Row: {

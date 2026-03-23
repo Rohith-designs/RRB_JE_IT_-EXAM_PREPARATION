@@ -139,30 +139,7 @@ export const StudyCalendar = () => {
           </CardContent>
         </Card>
 
-        {/* Upcoming Exams */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Target className="h-5 w-5" />
-              Upcoming Exams
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {upcomingExams.map((exam, index) => (
-                <div key={index} className="p-3 rounded-lg border border-red-200 bg-red-50">
-                  <h3 className="font-semibold text-gray-900">{exam.name}</h3>
-                  <p className="text-sm text-gray-600 mt-1">Date: {exam.date}</p>
-                  <div className="mt-2">
-                    <Badge variant="destructive">
-                      {exam.daysLeft} days left
-                    </Badge>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+        
       </div>
 
       {/* Weekly View */}

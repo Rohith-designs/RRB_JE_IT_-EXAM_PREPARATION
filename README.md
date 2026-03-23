@@ -1,90 +1,97 @@
-# Hack Culprit Virtual Internship - Project Report
+# StudyPro — RRB JE-IT Exam Planner
 
-### Submitted by:
-**Name:** Adaka Venkata Rohith  
-**Internship Role:** Virtual Intern  
-**Organization:** Hack Culprit  
-**GitHub Profile:** [Rohith-designs](https://github.com/Rohith-designs)  
-**Project Duration:** 1st May 2025 – 31st May 2025  
-**Project Repository:** [study_resource_organizer](https://github.com/Rohith-designs/study_resource_organizer)
+## Overview
+StudyPro is a modern study planner for exam preparation, built with React, Vite, Tailwind CSS, and Supabase. It brings a full dashboard experience with user authentication, study resources, personalized task tracking, notes, calendar planning, and a login streak feature.
+
+## 🚀 Features
+- Supabase authentication (Sign up, Sign in, Sign out)
+- Protected authenticated dashboard with routing
+- Sidebar navigation:
+  - Dashboard summary
+  - Resource Manager
+  - Study Calendar
+  - Task Manager
+  - Notes
+- Login streak maintenance (`profiles.login_streak` updates every login day)
+- Real-time toasts notifications
+- Responsive UI powered by Shadcn components and Tailwind
+
+## 📁 Repository Structure
+- `src/App.tsx` — app root + routing + authentication guard
+- `src/pages` — `Index.tsx` (main dashboard navigator), `Auth.tsx` (login/signup), `NotFound.tsx`
+- `src/contexts/AuthContext.tsx` — Supabase auth state + login streak update logic
+- `src/components/` — UI modules: `Sidebar`, `Dashboard`, `ResourceManager`, `StudyCalendar`, `TaskManager`, `NotesSection`, `SupabaseSetupNotice`
+- `src/integrations/supabase/client.ts` — Supabase client initializer
+- `src/lib/loginStreak.ts` — login streak update helper
+- `supabase/schema.sql` + `supabase/migrations/` — database schema and migrations
+
+## 🛠️ Prerequisites
+- Node.js 20+ (recommended)
+- Bun / npm / yarn
+- Supabase project with:
+  - Auth enabled
+  - `profiles` table with `id`, `email`, `full_name`, `last_login_date`, `login_streak`, `updated_at`
+  - `.env` values in `vite.config.ts` (or CLI env) for `SUPABASE_URL` and `SUPABASE_ANON_KEY`
+
+## ⚙️ Setup (local)
+1. Clone:
+   `git clone git remote add origin https://github.com/Rohith-designs/RRB_JE_IT_-EXAM_PREPARATION.git`
+2. Change directory:
+   `cd exam-planner` (or your cloned folder)
+3. Install dependencies:
+   `bun install` (or `npm install` / `yarn install`)
+4. Create env file (or fill in your environment variables):
+   - `VITE_SUPABASE_URL=<your-supabase-url>`
+   - `VITE_SUPABASE_ANON_KEY=<your-supabase-anon-key>`
+5. Run:
+   `bun run dev` (or `npm run dev` / `yarn dev`)
+6. Open `http://localhost:5173`
+
+## 🔧 Scripts
+- `dev` — start Vite dev server
+- `build` — create production bundle
+- `preview` — preview production build
+- `lint` — ESLint check
+
+## 🧩 Supabase Schema
+The project uses a `profiles` table, including these fields:
+- `id` (UUID, primary key)
+- `full_name` (text)
+- `login_streak` (integer)
+- `last_login_date` (timestamp)
+- `updated_at` (timestamp)
+
+Migration file in `supabase/migrations/add_login_streak_to_profiles.sql` adds streak fields.
+
+## 📌 Auth flow
+- Unauthenticated users redirected to `/auth`
+- New user sign-up also persists `full_name` to Supabase metadata
+- Existing users use email + password
+- Logout from sidebar
+
+## ✅ What’s special
+- Clean multi-section productivity app tailored for exam planners
+- Supabase login streak computation in `src/lib/loginStreak.ts`
+- dashboard + resource/task/note caloric tracking UI
+
+## 🛠️ Testing & validation
+1. Sign up and log in
+2. Add tasks/resources/notes in each section
+3. Verify calendar items persist
+4. Check `profiles` row updates for `login_streak` after daily login
+
+## 📚 Future improvements
+- Drag-and-drop schedule planner
+- notification reminders and push alerts
+- CSV export/import for tasks/notes
+- role-based access or multi-user sharing
+
+## 🧾 Credits
+- Auth + profile logic integrated via Supabase
+- UI components built with Shadcn & Radix
+- Real-time feedback via Sonner toast
+
 ---
-## 1. Executive Summary
 
-This document presents the development journey of **Study Resource Organizer (StudyPro)**, a modern, responsive web application built during the Hack Culprit Virtual Internship. The goal was to create a platform that helps students organize their exam preparation efficiently using a centralized, easy-to-navigate dashboard. This project allowed the application of real-world development practices using modern frameworks and tools.
-
----
-
-## 2. Problem Statement
-
-Students preparing for competitive or academic exams often face difficulties managing their study materials, exam schedules, and important resources. There is a lack of lightweight, user-friendly platforms tailored specifically for study planning. This project bridges that gap by offering a centralized dashboard where students can manage resources, track upcoming exams, and bookmark essential links.
-
----
-## 3. Project Objectives
-
-- To build a real-world, responsive exam and study resource management platform  
-- To integrate secure authentication and personalized dashboards  
-- To utilize modern frontend frameworks (React + Tailwind) and backend-as-a-service (Supabase)  
-- To practice collaborative development using Git and GitHub  
-- To deliver a deployable, scalable solution for student productivity  
-
----
-
-## 4. Development Approach
-
-The project was carried out in the following phases:
-
-- **Requirement Analysis & Planning** – Defined key features like login, dashboard, resource upload, and exam tracking  
-- **Development** – Created frontend with React (Vite), backend via Supabase, styled using Tailwind and Shadcn UI  
-- **Testing & Debugging** – Manual testing and bug fixing during development phases  
-- **Documentation & Deployment** – Created detailed documentation and structured project repository  
-
----
-
-## 5. Tools & Technologies
-
-| Category        | Tools / Technologies Used                     |
-|----------------|------------------------------------------------|
-| Programming    | TypeScript, JavaScript                         |
-| Frameworks     | React (Vite), Tailwind CSS, Shadcn UI          |
-| Backend        | Supabase (Auth + DB)                           |
-| Styling        | Tailwind CSS, Shadcn UI                        |
-| Tools          | Git, GitHub, Visual Studio Code, Bun           |
-
----
-
-## 6. Key Features
-
-- 🔐 **User Authentication:** Login/Signup via Supabase  
-- 🧑‍🎓 **Dashboard:** Personalized user dashboard with exam and resource cards  
-- 📚 **Resource Manager:** Upload, organize, and view study materials  
-- 📌 **Bookmarks:** Save important links and resources  
-- 📅 **Exam Scheduler:** Add and track upcoming exams  
-- 🎨 **Responsive UI:** Clean interface using Tailwind and Shadcn  
-
----
-
-## 7. Installation & Setup
-
-To run this project locally:
-
-```bash
-# Clone the repository
-git clone https://github.com/Rohith-designs/study_resource_organizer.git
-
-# Navigate to the project directory
-cd study_resource_organizer
-
-# Install dependencies
-bun install  # or use: npm install / yarn install if preferred
-
-# Start the development server
-bun run dev  # or: npm run dev / yarn dev
-```
-## 8. Conclusion
-
-This internship project significantly enhanced my understanding of frontend development, backend integration, and project structuring. The Study Resource Organizer provides a practical tool for students and represents a solid foundation for future expansion (e.g., reminders, notifications, file uploads). It was a rewarding experience to build and deploy a functional product using a modern tech stack.
-
-## 9. Acknowledgements
-
-Special thanks to Hack Culprit for providing this virtual internship opportunity and for encouraging practical, hands-on learning.
+> Developed by Rohith Adaka (Rohith-designs)
 

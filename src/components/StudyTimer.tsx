@@ -103,36 +103,44 @@ export const StudyTimer = () => {
   const handleStop = async () => {
     if (!user || !startTime) return;
 
-    const duration = Math.floor(time / 60); // Convert seconds to minutes
-    if (duration > 0) {
+    const durationMinutes = Math.floor(time / 60); // seconds → whole minutes
+    if (durationMinutes > 0) {
       try {
-        // Record study session
-        await supabase
-          .from('study_sessions')
-          .insert({
-            user_id: user.id,
-            duration: duration
-          });
+        const today = new Date().toISOString().slice(0, 10);
 
-        // Update total study time
+        const { error: sessionError } = await supabase.from('study_sessions').insert({
+          user_id: user.id,
+          title: 'Study timer session',
+          scheduled_date: today,
+          duration_hours: durationMinutes / 60,
+          completed: true,
+        });
+        if (sessionError) throw sessionError;
+
         const { data: progress } = await supabase
           .from('user_progress')
           .select('total_study_time')
           .eq('user_id', user.id)
-          .single();
+          .maybeSingle();
+
+        const nextTotal = (progress?.total_study_time ?? 0) + durationMinutes;
 
         if (progress) {
-          await supabase
+          const { error: upErr } = await supabase
             .from('user_progress')
-            .update({
-              total_study_time: (progress.total_study_time || 0) + duration
-            })
+            .update({ total_study_time: nextTotal })
             .eq('user_id', user.id);
+          if (upErr) throw upErr;
+        } else {
+          const { error: insErr } = await supabase
+            .from('user_progress')
+            .insert({ user_id: user.id, total_study_time: durationMinutes });
+          if (insErr) throw insErr;
         }
 
         toast({
           title: "Study session recorded!",
-          description: `Great job studying for ${duration} minutes!`,
+          description: `Great job studying for ${durationMinutes} minutes!`,
         });
       } catch (error) {
         console.error('Error recording study session:', error);
